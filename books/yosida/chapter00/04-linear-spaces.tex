@@ -127,9 +127,9 @@ $x-x=0\in M$ 给出自反性；$x-y\in M$ 蕴含其负向量 $y-x\in M$，给出
 在可积函数构成的线性空间中，令 $M$ 为几乎处处为零的函数组成的子空间。商空间把 $f$ 与 $g$ 识别为同一元素，恰当且仅当 $f=g$ a.e.。积分距离 $\int|f-g|$ 对代表元不敏感，并且在商空间中只有零元素的距离为零，这就是 $L^1$ 空间的代数起点。抽象商空间无需子空间闭；要得到 Hausdorff 的拓扑商或真正的商范数，则需后续的闭性条件。
 \end{example}
 
-\begin{exercise}[代数补空间与投影]
+\begin{exercise}[代数补空间与投影]\label{ex:y0-algebraic-projection}
 假设选择公理。证明每个子空间 $M\subseteq X$ 都存在子空间 $N$，使 $X=M\oplus N$，即每个 $x$ 唯一写成 $m+n$。由此构造投影 $P:X\to M$，并说明它未必连续。
 \end{exercise}
 \begin{solution}
-取 $M$ 的 Hamel 基并用定理 \ref{thm:y0-hamel-basis} 扩充为 $X$ 的基。令 $N$ 为新增基向量的张成。基的唯一有限表达给出 $X=M+N$ 及 $M\cap N=\{0\}$。定义 $P(m+n)=m$，则 $P$ 线性、$P^2=P$、$R(P)=M$、$\ker P=N$。例如在 $\ell^2$ 中，取包含全部单位向量 $e_n$ 的 Hamel 基，按命题 \ref{prop:y0-basis-map} 定义泛函 $f(e_n)=n$，其余基向量取值为零。它在单位向量上无界，因而不连续；对应的投影 $P(x)=f(x)e_1$ 满足 $P^2=P$，同样不连续。
+取 $M$ 的 Hamel 基并用定理 \ref{thm:y0-hamel-basis} 扩充为 $X$ 的基。令 $N$ 为新增基向量的张成。基的唯一有限表达给出 $X=M+N$ 及 $M\cap N=\{0\}$。定义 $P(m+n)=m$，则 $P$ 线性、$P^2=P$、$R(P)=M$、$\ker P=N$。不连续的具体例子取 $X=\ell^2$、$M=\operatorname{span}\{e_1\}$。扩充全部单位向量 $e_n$ 为 Hamel 基，按命题 \ref{prop:y0-basis-map} 定义泛函 $f(e_n)=n$，其余基向量取值为零。令 $P(x)=f(x)e_1$；由 $f(e_1)=1$ 知 $P^2=P$ 且 $R(P)=M$。但 $x_n=e_n/n\to0$，而 $P(x_n)=e_1$，所以 $P$ 在零点不连续。
 \end{solution}

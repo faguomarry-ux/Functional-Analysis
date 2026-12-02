@@ -168,13 +168,13 @@
 \end{proof}
 
 \begin{theorem}[Fubini 定理]\label{thm:y0-fubini}
-在上一设定下，若乘积可测函数 $f$ 满足 $\int|f|\,\dd(\mu\times\nu)<\infty$，则几乎所有截面可积，截面积分函数可积，且两个累次积分均等于 $\int f\,\dd(\mu\times\nu)$。绝对可积性等价于任意一个 $|f|$ 的累次积分有限。
+在上一设定下，若乘积可测函数 $f$ 满足 $\int|f|\,\dd(\mu\times\nu)<\infty$，则几乎所有截面可积。在异常截面的参数零集上赋值为零后，截面积分函数可积，且两个累次积分均等于 $\int f\,\dd(\mu\times\nu)$。绝对可积性等价于任意一个 $|f|$ 的累次积分有限。
 \end{theorem}
 \begin{proof}
-对 $|f|$ 应用 Tonelli 定理，截面的绝对积分几乎处处有限，否则其积分不能有限。对实部与虚部的正、负部分分别使用 Tonelli，再作有限量的相减，得到交换次序的公式；由 $|\int f(s,t)\,\dd\nu(t)|\le\int|f(s,t)|\,\dd\nu(t)$ 得截面积分可积。最后的等价性正是 $|f|$ 的 Tonelli 公式。
+对 $|f|$ 应用 Tonelli 定理。可测函数 $a(s)=\int_T|f(s,t)|\,\dd\nu(t)$ 的积分有限，故 $N_S=\{s:a(s)=\infty\}$ 是可测零集；反向的异常集 $N_T$ 同理。在 $S\setminus N_S$ 上截面可积，定义 $g(s)=\int_Tf(s,t)\,\dd\nu(t)$，在 $N_S$ 上令 $g(s)=0$。对实部与虚部的正、负部分分别使用 Tonelli，在异常集外相减并在异常集上赋零，得到 $g$ 可测且 $\int_Sg\,\dd\mu=\int f\,\dd(\mu\times\nu)$；又有 $|g(s)|\le a(s)$ a.e.，故 $g$ 可积。反向同理得到另一累次积分。最后的等价性正是 $|f|$ 的 Tonelli 公式。
 \end{proof}
 
-对完备化后的乘积测度，可用与原乘积可测函数几乎处处相同的代表元解释这些结论，截面结论仍是几乎处处的。不能只因两个带符号的累次积分各自存在，就跳过绝对可积性的检查。
+对完备化后的乘积测度，先选取与给定函数几乎处处相同、对原乘积 $\sigma$-代数可测的代表元，再应用上述结论。若直接使用原函数的截面，应在完备化的因子测度下解释其可测性与积分；即使如此，截面结论仍只对几乎所有参数成立，不能无条件断言所有截面可测。不能只因两个带符号的累次积分各自存在，就跳过绝对可积性的检查。
 
 \subsection{拓扑测度、Borel 集与 Baire 集}
 \begin{definition}[Borel、Baire 与 Radon 测度]\label{def:y0-topological-measure}
@@ -259,16 +259,23 @@
 当 $|h|\le1$ 时，后者的支集处于一个固定紧集内；紧支集连续函数在全空间一致连续，所以其平移差一致趋零，积分也趋零。最后令 $\varepsilon\downarrow0$。
 \end{proof}
 
-\begin{exercise}[逐点收敛与积分收敛]
+\begin{exercise}[逐点收敛与积分收敛]\label{ex:y0-spike-integral}
 在 $(0,1)$ 上令 $f_n=n\mathbf1_{(0,1/n)}$。证明它几乎处处趋于零，但积分不趋于零，并说明它不能由一个可积函数统一控制。
 \end{exercise}
 \begin{solution}
 固定 $x>0$，充分大时 $1/n<x$，故 $f_n(x)=0$，而 $\int_0^1f_n=1$。若有可积 $g\ge|f_n|$ a.e.，控制收敛定理将给出积分趋零，矛盾。也可由积分的绝对连续性直接看出：$\int_{(0,1/n)}g\ge1$ 与这些集合测度趋零矛盾。
 \end{solution}
 
-\begin{exercise}[非绝对可积时累次积分可以不同]
+\begin{exercise}[非绝对可积时累次积分可以不同]\label{ex:y0-fubini-orders}
 在 $(0,1)^2$ 上取 $f(x,y)=(x^2-y^2)/(x^2+y^2)^2$。计算两个累次积分，说明为什么不违反 Fubini 定理。
 \end{exercise}
 \begin{solution}
-由于 $\partial_y\bigl(y/(x^2+y^2)\bigr)=f$，对固定 $x>0$ 有 $\int_0^1f(x,y)\,\dd y=1/(1+x^2)$，再积分得 $\pi/4$。由于 $\partial_x\bigl(x/(x^2+y^2)\bigr)=-f$，反向累次积分为 $-\pi/4$。在第一象限极坐标下，$|f|=|\cos(2\theta)|/r^2$，面积元为 $r\,\dd r\,\dd\theta$，原点附近径向积分 $\int_0^\delta\dd r/r$ 发散，故 $f$ 不绝对可积，Fubini 的假设不成立。
+由于 $\partial_y\bigl(y/(x^2+y^2)\bigr)=f$，对固定 $x>0$ 有 $\int_0^1f(x,y)\,\dd y=1/(1+x^2)$，再积分得 $\pi/4$。由于 $\partial_x\bigl(x/(x^2+y^2)\bigr)=-f$，反向累次积分为 $-\pi/4$。在第一象限极坐标下，$|f|=|\cos(2\theta)|/r^2$，面积元为 $r\,\dd r\,\dd\theta$。取 $0<\delta<1$，对 $0<a<\delta$ 的四分之一圆环，有
+\[
+ \int_{(0,1)^2}|f|\,\dd x\,\dd y
+ \ge\int_a^\delta\frac{\dd r}{r}
+          \int_0^{\pi/2}|\cos(2\theta)|\,\dd\theta
+ =\log(\delta/a).
+\]
+令 $a\downarrow0$ 得绝对积分无穷，故 Fubini 的假设不成立。此处换元只在避开原点的圆环上进行，无须先假设整个正方形上的绝对可积性。
 \end{solution}

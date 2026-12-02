@@ -5,7 +5,7 @@
 \[
  \forall\varepsilon>0\ \exists\delta>0:\quad m(E)<\delta\Longrightarrow|\nu(E)|<\varepsilon.
 \]
-对有限值复测度，它等价于在 $m$-零集上为零。非平凡方向可用反证法选 $m(E_j)<2^{-j}$ 而 $|\nu(E_j)|\ge\varepsilon$，令 $F_k=\bigcup_{j\ge k}E_j$。则 $m(\bigcap_kF_k)=0$，由 $|\nu|$ 的从上连续性得 $|\nu|(F_k)\to0$，矛盾。此论证使用了第一章已证明的复测度全变差有限。
+对有限值复测度，它等价于在每个可测 $m$-零集上为零。非平凡方向可用反证法选可测集 $E_j$，使 $m(E_j)<2^{-j}$ 而 $|\nu(E_j)|\ge\varepsilon$，令 $F_k=\bigcup_{j\ge k}E_j$、$N=\bigcap_kF_k$。由 $m(F_k)\le\sum_{j\ge k}2^{-j}\to0$ 得 $m(N)=0$；$N$ 的每个可测子集也是 $m$-零集，故其 $\nu$ 值均为零，由分割定义得到 $|\nu|(N)=0$。第一章已证明 $|\nu|(S)<\infty$，所以从上连续性给出 $|\nu|(F_k)\to0$，与 $E_k\subset F_k$ 及 $|\nu(E_k)|\ge\varepsilon$ 矛盾。这里未要求 $m(S)<\infty$。
 
 \begin{lemma}[集合空间的完备性]\label{lem:y2-measure-algebra}
 在正测度空间 $(S,\Sigma,m)$ 上，令 $\Sigma_0=\{E\in\Sigma:m(E)<\infty\}$，把相差 $m$-零集的集合视为同一点。则 $d([E],[F])=m(E\triangle F)$ 是完备度量。
@@ -14,6 +14,7 @@
 由 $\|\mathbf1_E-\mathbf1_F\|_1=m(E\triangle F)$ 得到向 $L^1$ 的等距嵌入。若 $\mathbf1_{E_j}$ 为 Cauchy 序列，$L^1$ 完备性给出极限 $f$，并有几乎处处收敛的子列。子列只取 $0,1$，所以 $f=\mathbf1_E$ 几乎处处；用子列的可测上极限可选择可测 $E$。又 $m(E)=\|f\|_1<\infty$，所以极限仍在像中。
 \end{proof}
 
+\Needspace{12\baselineskip}
 \begin{theorem}[Vitali--Hahn--Saks]\label{thm:y2-vhs}
 设 $m(S)<\infty$，$\nu_n$ 为 $m$-绝对连续的复测度。若对每个 $E\in\Sigma$，有限极限 $\nu(E)=\lim_n\nu_n(E)$ 存在，则
 \[
@@ -61,9 +62,10 @@
 在 $[0,1]$ 上令 $f_n=n\mathbf1_{(0,1/n)}$、$\nu_n(E)=\int_Ef_n\,dx$。虽然 $f_n\to0$ 几乎处处，取 $E_n=(0,1/n)$ 却有 $m(E_n)\to0$、$\nu_n(E_n)=1$。所以该列不一致绝对连续，由定理它不可能对每个可测集都有极限。
 \end{example}
 
-\begin{exercise}
+\Needspace{10\baselineskip}
+\begin{exercise}[全变差的一致绝对连续性]\label{ex:y2-uniform-variation}
 证明定理的假设还蕴含：对每个 $\varepsilon>0$ 存在 $\delta>0$，使 $m(E)<\delta$ 时 $\sup_n|\nu_n|(E)<\varepsilon$。
 \end{exercise}
 \begin{solution}
-先证一般估计 $|\rho|(E)\le4\sup_{B\subset E}|\rho(B)|$，其中 $B$ 可测。实带符号测度 $a$ 的正负分解给出 $|a|(E)\le2\sup_{B\subset E}|a(B)|$。写 $\rho=a+ib$，由分割定义 $|\rho|(E)\le|a|(E)+|b|(E)$，即得估计。若 $m(E)<\delta$，所有 $B\subset E$ 也满足此条件。将定理的误差取为 $\varepsilon/8$，得 $\sup_n|\nu_n|(E)\le\varepsilon/2<\varepsilon$。
+令 $M_E=\sup_{B\in\Sigma,\,B\subset E}|\rho(B)|$。写 $\rho=a+ib$，则 $|a(B)|,|b(B)|\le M_E$。实测度的正负分解给出 $|a|(E)\le2M_E$、$|b|(E)\le2M_E$；再由有限分割上的三角不等式得到 $|\rho|(E)\le|a|(E)+|b|(E)\le4M_E$。若 $m(E)<\delta$，每个可测 $B\subset E$ 也满足此条件。将定理的误差取为 $\varepsilon/8$，得 $\sup_n|\nu_n|(E)\le\varepsilon/2<\varepsilon$。这里先在子集上取得统一界，再对分割取上确界，未把单个 $|\nu_n(E)|$ 的界误当成变差界。
 \end{solution}

@@ -63,9 +63,17 @@ Leibniz 公式中的一项为 $\varepsilon^{-|\beta|}(\partial^\beta\chi)(x/\var
 \end{proof}
 有限多个点支集的分布也是各点 Dirac 导数的有限和：取互不相交的小邻域和相应截断，将分布分解成各点支集分布后应用定理。点支集结论不能把“有限阶”换成任意无穷导数级数，连续性正是截断为有限喷射的原因。
 
-\begin{exercise}[补充：点支集分布的阶数]
+\Needspace{8\baselineskip}
+\begin{exercise}[补充：点支集分布的阶数]\label{ex:y1-dirac-order}
 证明在 $\R$ 上 $\delta_0^{(m)}$ 的阶数恰为 $m$：它受 $m$ 阶测试半范数控制，但 $m\ge1$ 时不能由 $m-1$ 阶半范数控制。
 \end{exercise}
 \begin{solution}
-上界由 $|\delta_0^{(m)}(\varphi)|=|\varphi^{(m)}(0)|$ 给出。选 $\eta\in\Test$ 使 $\eta^{(m)}(0)\ne0$，令 $\varphi_\varepsilon(x)=\varepsilon^{m-1}\eta(x/\varepsilon)$。支集保持在一个固定紧邻域中，所有至 $m-1$ 阶导数统一有界，而 $|\varphi_\varepsilon^{(m)}(0)|=\varepsilon^{-1}|\eta^{(m)}(0)|\to\infty$。因此不存在低阶估计。
+上界由 $|\delta_0^{(m)}(\varphi)|=|\varphi^{(m)}(0)|$ 给出。对 $m\ge1$，取 $\chi\in\Test$ 在零附近为一，令 $\eta(x)=x^m\chi(x)/m!$，则 $\eta^{(m)}(0)=1$。令 $\varphi_\varepsilon(x)=\varepsilon^m\eta(x/\varepsilon)$；支集保持在一个固定紧邻域中，且
+\[
+ \|\varphi_\varepsilon^{(r)}\|_\infty
+ =\varepsilon^{m-r}\|\eta^{(r)}\|_\infty\longrightarrow0
+ \quad(0\le r\le m-1),\qquad
+ |\delta_0^{(m)}(\varphi_\varepsilon)|=1.
+\]
+因此任何 $m-1$ 阶估计都会迫使左侧趋零，矛盾。$m=0$ 时 $\delta_0$ 非零且有零阶估计，阶数即为零。
 \end{solution}

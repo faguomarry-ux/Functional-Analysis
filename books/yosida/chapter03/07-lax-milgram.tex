@@ -34,7 +34,10 @@
 取 $H=H_0^1(0,1)$，范数 $\|v\|_H^2=\int_0^1(|v'|^2+|v|^2)$。令 $B(v,u)=\int_0^1(v'\overline{u'}+v\overline u)$。它就是 $H$ 的内积，故有界且强制，常数均为一。对 $f\in L^2(0,1)$，$\ell(v)=\int v\overline f$ 连续，因此存在唯一 $u\in H_0^1$ 满足该方程。取共轭后得到 $\int(u'\overline{v'}+u\overline v)=\int f\overline v$，即 $-u''+u=f$ 的弱形式；齐次边界条件已由 $H_0^1$ 编入，而不是额外作经典求导假设。
 \end{example}
 
-\begin{exercise}
+
+把下一题写成对角算子的值域问题，可参见例 \ref{ce:coercive}。
+
+\begin{exercise}[严格正形式的可解性]\label{ex:y3-coercive}
 在 $\ell^2$ 上令 $B(x,y)=\sum_{j\ge1}j^{-1}x_j\overline{y_j}$。证明此形式有界、对非零向量严格正，但存在连续线性泛函 $\ell$，使 $B(v,u)=\ell(v)$ 无解。
 \end{exercise}
 \begin{solution}

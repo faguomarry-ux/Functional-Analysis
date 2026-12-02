@@ -72,7 +72,7 @@
 $\sup_{A\in\Sigma}|\nu(A)|<\infty$。
 \end{lemma}
 \begin{proof}
-记 $V(A)=\sup_{B\subset A}|\nu(B)|$。若 $V(S)=\infty$，归纳构造递减 $E_j$，使 $V(E_j)=\infty$ 且 $|\nu(E_j)|\ge j$。给定 $E_j$，选 $B\subset E_j$，$|\nu(B)|>|\nu(E_j)|+j+1$。$B$ 与 $E_j\setminus B$ 的测度绝对值都大于 $j+1$，并且至少一者有无穷大的 $V$；选该者为 $E_{j+1}$。可是可数可加性应用于不交分解
+对可测 $A$，记 $V(A)=\sup_{B\in\Sigma,\,B\subset A}|\nu(B)|$。若 $V(S)=\infty$，从 $E_0=S$ 开始，归纳构造递减 $E_j$，使 $V(E_j)=\infty$ 且 $|\nu(E_j)|\ge j$。给定 $E_j$，选可测 $B\subset E_j$，使 $|\nu(B)|>|\nu(E_j)|+j+1$。由 $\nu(E_j\setminus B)=\nu(E_j)-\nu(B)$，两部分的测度绝对值都大于 $j+1$；又有 $V(E_j)\le V(B)+V(E_j\setminus B)$，故至少一部分的 $V$ 为无穷，选它为 $E_{j+1}$。可是可数可加性应用于不交分解
 \[
  E_1=\left(\bigcap_jE_j\right)\mathbin{\dot\cup}
  \bigcup_j(E_j\setminus E_{j+1})
@@ -118,7 +118,8 @@ $\sup_{A\in\Sigma}|\nu(A)|<\infty$。
 实情形中 $|\int h\,d\nu|\le\int|h|\,d|\nu|\le|\nu|(S)$；取 $h=1_P-1_N$ 达到上界。每个分割的和不超过全变差，而分割 $P,N$ 达到上界。复情形中 $\nu=\nu_1+i\nu_2$，由前述实测度结论知分割和不超过 $|\nu_1|(S)+|\nu_2|(S)<\infty$。对一个有限分割，取简单函数在 $A_j$ 上为 $\overline{\nu(A_j)}/|\nu(A_j)|$（零值时取零），积分等于该分割和。反向对简单 $h$ 逐项估计，再用一致简单函数逼近一般有界可测 $h$，得积分公式。两种情形下范数的三角性及齐次性来自积分公式；若范数为零，取 $h=1_A$ 得 $\nu(A)=0$ 对所有 $A$ 成立。
 \end{proof}
 
-\begin{exercise}[补充：全变差不是总质量的绝对值]
+\Needspace{8\baselineskip}
+\begin{exercise}[补充：全变差不是总质量的绝对值]\label{ex:y1-total-variation}
 在两点空间取 $\nu=\delta_a-\delta_b$。计算 $\nu(S)$ 和 $\|\nu\|_{\mathrm{TV}}$，并用积分上确界解释两者为什么不同。
 \end{exercise}
 \begin{solution}

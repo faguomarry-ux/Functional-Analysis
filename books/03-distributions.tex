@@ -114,7 +114,7 @@ $|S(\varphi)|\le C\max_{|\alpha|\le m}\|\partial^\alpha\varphi\|_{C(K)}$。
 说明每个零阶分布是局部 Radon 测度。证明若分布 $T$ 对每个非负实测试函数有 $T(\varphi)\ge0$，则 $T$ 为正 Radon 测度。
 \end{exercise}
 \begin{solution}
-零阶估计使泛函在每个固定紧集上按一致范数延拓，Riesz 表示得到局部测度；不同局部表示由测试函数稠密性唯一而相容。正性情形，固定 $K$，选 $\chi\ge0$ 且在 $K$ 上为 1。实测试函数满足 $-\|\varphi\|_\infty\chi\le\varphi\le\|\varphi\|_\infty\chi$，因此 $|T(\varphi)|\le T(\chi)\|\varphi\|_\infty$。对复函数分解实虚部得到零阶估计；表示测度的正性再由非负探针检验。
+对每个 $U\Subset\Omega$，以 $K=\overline U$ 的零阶估计控制 $\Test(U)$ 上的一致范数。由 $\Test(U)$ 在 $C_0(U)$ 中稠密及 Riesz--Markov 表示，得到 $U$ 上的有限测度；在相交开集上测试相同，唯一性使局部表示相容。正性情形，固定 $K$，选 $\chi\ge0$ 且在 $K$ 上为 1。实测试函数满足 $-\|\varphi\|_\infty\chi\le\varphi\le\|\varphi\|_\infty\chi$，因此 $|T(\varphi)|\le T(\chi)\|\varphi\|_\infty$。对复函数分解实虚部得到零阶估计；表示测度的正性再由非负探针检验。
 \end{solution}
 \begin{exercise}[无穷远的点质量]
 在 $\R$ 上证明 $\delta_j\to0$ 于 $\Dist$，并说明 $e^{j^2}\delta_j$ 也有相同弱极限。

@@ -1,6 +1,6 @@
 # 当前状态与维护记录
 
-维护日期：2026-10-28（北京时间）。本页集中记录当前入口与本次工程维护；各章数学论证的范围以正文和对应 COVERAGE 为准。
+维护日期：2026-12-02（北京时间）。本页集中记录当前入口与本次工程维护；各章数学论证的范围以正文和对应 COVERAGE 为准。
 
 ## 当前讲义
 
@@ -9,10 +9,10 @@
 | 统一源码入口 | [main.tex](../main.tex) |
 | 主线 | 吉田第 0–14 章，132/132 个编号节已有首轮正文，含第五、十章附录 |
 | 专题 | 广义函数第 15–22 章，共八章 |
-| 习题与答案 | 主线 236 份、专题 21 份，共 257 份 |
-| 书末 | 版本与教材对照、补充说明、集中答案、书目与引文追溯、105 条索引及记号表 |
+| 习题与答案 | 主线 236 份、专题 21 份、反例附录 4 份，共 261 份 |
+| 书末 | 版本与教材对照、18 项反例与假设边界、补充说明、集中答案、书目与引文追溯、123 条索引及记号表 |
 | 最新本地 PDF | `output/pdf/main.pdf`；由完整入口三遍编译生成，不纳入 Git |
-| 待办 | 独立数学审校、各章明确保留的证明边界、汪林反例索引 |
+| 待办 | 独立数学审校、各章明确保留的证明边界、汪林反例索引继续扩展 |
 
 ## 文档导航
 
@@ -21,10 +21,16 @@
 - [CONTRIBUTING](../CONTRIBUTING.md)：写作、验证、文档同步及清理约定。
 - [第三方材料说明](../THIRD_PARTY_NOTICE.md)：教材、模板、字体的来源和待核对事项。
 - [教学插图说明](../figures/README.md)：13 幅 TikZ 图的索引和维护方法。
+- [反例附录核查记录](REVIEW-COUNTEREXAMPLES.md)：首批十二项反例的来源、作者自查及构建验收。
+- [二轮数学与题解复核](REVIEW-ROUND2.md)：两项最高优先任务的逐批覆盖、修订及验收；第零至第三章共三十六节已逐节复核，另已核对全书题解。
 - 主线逐章覆盖记录：[0](../books/yosida/chapter00/COVERAGE.md)、[1](../books/yosida/chapter01/COVERAGE.md)、[2](../books/yosida/chapter02/COVERAGE.md)、[3](../books/yosida/chapter03/COVERAGE.md)、[4](../books/yosida/chapter04/COVERAGE.md)、[5](../books/yosida/chapter05/COVERAGE.md)、[6](../books/yosida/chapter06/COVERAGE.md)、[7](../books/yosida/chapter07/COVERAGE.md)、[8](../books/yosida/chapter08/COVERAGE.md)、[9](../books/yosida/chapter09/COVERAGE.md)、[10](../books/yosida/chapter10/COVERAGE.md)、[11](../books/yosida/chapter11/COVERAGE.md)、[12](../books/yosida/chapter12/COVERAGE.md)、[13](../books/yosida/chapter13/COVERAGE.md)、[14](../books/yosida/chapter14/COVERAGE.md)。
 - 历史复核：[第 0–3 章与插图](REVIEW-CH00-03.md)、[2026-10-26 快审](REVIEW-2026-10-26.md)、[专题与书末](REVIEW-PART-II-BACKMATTER.md)。
 
-## 本次清理与文档同步
+## 2026-12-02 全书审核
+
+见[全书整理审核](REVIEW-2026-12-02.md)。最终本地讲义 452 页，核验 935 个内部链接、883 个编号框落点与 261 份书后答案。
+
+## 2026-10-28 清理与文档同步
 
 清理前工作区无未提交改动。逐项核对 Git 跟踪清单后，将 **2,663 个文件，共 690,958,227 字节（约 658.95 MiB）**移入系统回收站，包括 `tmp/` 中的截图、一次性脚本和历史日志，`output/` 中的旧 jobname 讲义、旧校验文件和辅助文件，以及根目录旧 `main.pdf`、正文目录残留 `.aux`。需要时可从系统回收站恢复。
 

@@ -9,6 +9,7 @@
 
 分布等式使用形式转置 $P^t(D)=P(-D)$：$P(D)u=0$ 指 $\int uP(-D)\varphi=0$ 对所有测试函数成立；不加入 Hilbert 配对的复共轭。
 
+\Needspace{12\baselineskip}
 \begin{theorem}[H\"ormander 的复特征根必要条件]\label{thm:y2-hormander}
 若 $P(D)$ 亚椭圆，则对每个 $A>0$ 存在 $B_A<\infty$，使
 \[
@@ -46,12 +47,13 @@
 \end{proof}
 
 \begin{example}[Laplace 算子与遗漏方向的导数]
-对 Laplace 算子取 $P(\zeta)=-\sum_j\zeta_j^2$。若 $P(\xi+i\eta)=0$，比较实虚部得 $|\xi|^2=|\eta|^2$、$\xi\cdot\eta=0$，所以 $|\zeta|^2=2|\eta|^2$，满足必要条件。但必要条件本身不构成 Weyl 引理的证明；其充分性留待后续理论。
+对 Laplace 算子取 $P(\zeta)=-\sum_j\zeta_j^2$。若 $P(\xi+i\eta)=0$，比较实虚部得 $|\xi|^2=|\eta|^2$、$\xi\cdot\eta=0$，所以 $|\zeta|^2=2|\eta|^2$，满足必要条件。对这一算子，第 \ref{thm:y6-constant-regularity} 条常系数椭圆正则性定理另给出 Weyl 引理：若 $\Delta u=0$，右端属于每个局部 Sobolev 空间，于是 $u\in H^s_{\Loc}$ 对任意 $s$ 成立。Sobolev 嵌入遂给出光滑的调和代表。一般复根条件的充分性仍需另外的论证。
 
 在 $\R^2$ 上，$P(D)=D_1$ 的零点包含 $(0,t)$，$t\in\R$，虚部恒为零而模无界，因而不亚椭圆。也可直接取 $u(x_1,x_2)=|x_2|$：它局部平方可积且 $D_1u=0$，却不光滑。这里的缺陷来自算子没有控制第二个方向。
 \end{example}
 
-\begin{exercise}
+\Needspace{12\baselineskip}
+\begin{exercise}[高阶内部估计]\label{ex:y2-higher-interior}
 对常系数算子 $P(D)$，假定每个局部平方可积的齐次解均光滑。证明对任意多重指标 $\alpha$ 及非空有界开集 $V\Subset W$，存在 $C_{\alpha,V,W}$，使
 \[
  \|\partial^\alpha u\|_{L^2(V)}\le C_{\alpha,V,W}\|u\|_{L^2(W)}

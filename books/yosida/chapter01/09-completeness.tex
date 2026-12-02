@@ -32,13 +32,13 @@ $\mathcal E^k(\Omega)$（$k$ 有限或无穷）以及 $\Test_K(\Omega)$ 都是 F
 \[
  f=f_{j_1}+\sum_{k=1}^\infty(f_{j_{k+1}}-f_{j_k}).
 \]
-$|f|\le g$ 保证 $f\in L^p$。再次用 Fatou 与 Minkowski，
+在可测零集 $Z=\{g=\infty\}$ 上将 $f$ 定义为零；在其补集上使用上述级数。这使 $f$ 在未完备的测度空间上也有可测代表，而 $|f|\le g$ a.e. 保证 $f\in L^p$。再次用 Fatou 与 Minkowski，
 \[
  \|f-f_{j_k}\|_p\le\sum_{l\ge k}2^{-l}\longrightarrow0.
 \]
 原序列由 Cauchy 性和这一收敛子列也趋于 $f$。
 
-对于 $p=\infty$，同样选择子列使差分范数不超过 $2^{-k}$。去掉可数个零测集后，每个差分逐点不超过该上界，故差分级数在余集上一致收敛。极限本质有界，且 $L^\infty$ 距离的尾项不超过 $\sum_{l\ge k}2^{-l}$；再由 Cauchy 性处理原序列。甚至原序列在去掉一个共同零测集后可取一致收敛的代表元。
+对于 $p=\infty$，同样选择子列使差分范数不超过 $2^{-k}$。去掉可数个可测零集后，每个差分逐点不超过该上界，故差分级数在余集上一致收敛；在这个共同零集上将代表元及极限统一赋零。极限本质有界，且 $L^\infty$ 距离的尾项不超过 $\sum_{l\ge k}2^{-l}$；再由 Cauchy 性处理原序列。对原序列的可数对差分估计也取共同例外零集，可知原序列在该集的补集上一致收敛。
 \end{proof}
 $C_b(S)$ 也完备：一致 Cauchy 序列逐点取极限，一致收敛保留连续性和有界性。由此 $c_0,c$ 是 Banach 空间；$\ell^p$ 是 $L^p$ 的计数测度特例。因而 $L^2,\ell^2$ 是 Hilbert 空间，定理 \ref{thm:y1-hardy} 又使 $H^2$ 成为 Hilbert 空间。
 
@@ -65,11 +65,11 @@ $A^2(G)$ 是 $L^2(G)$ 的闭子空间，因而是 Hilbert 空间。
 若 $\mu(S)<\infty$，则第 \ref{sec:yosida-01-04} 节的 $L^0(S,\mu)$ 是 F-空间。
 \end{proposition}
 \begin{proof}
-从距离 Cauchy 序列抽出子列 $f_{j_k}$，使
+先选取各等价类的处处有限可测代表，再从距离 Cauchy 序列抽出子列 $f_{j_k}$，使
 \[
  \mu\{|f_{j_{k+1}}-f_{j_k}|>2^{-k}\}<2^{-k}.
 \]
-尾部异常集之并的测度不超过 $\sum_{l\ge k}2^{-l}$，趋于零；因此几乎处处只有有限次异常，差分级数的尾部绝对值受 $\sum2^{-l}$ 控制，得到有限极限 $f$。有限测度上的几乎处处收敛推出测度收敛，故子列在距离中趋于 $f$；原序列由 Cauchy 性得到同样结论。
+尾部异常集之并的测度不超过 $\sum_{l\ge k}2^{-l}$，趋于零；因此在异常集的上极限这一可测零集之外，只有有限次异常，差分级数的尾部绝对值受 $\sum2^{-l}$ 控制，得到有限极限 $f$。在该可测零集上令 $f=0$，得到可测的 $L^0$ 元素。有限测度上的几乎处处收敛推出测度收敛，故子列在距离中趋于 $f$；原序列由 Cauchy 性得到同样结论。
 \end{proof}
 原书的空间 $(s)$，即所有实或复数列 $\mathbb K^{\N}$，在
 \[
@@ -105,7 +105,8 @@ $W^{k,p}(\Omega)$ 是 Banach 空间；$H^k(\Omega)$ 是 Hilbert 空间。
 两边取极限，得到 $\int g_\alpha\varphi=(-1)^{|\alpha|}\int f\partial^\alpha\varphi$。所以 $g_\alpha$ 正是 $f$ 的弱导数，$f\in W^{k,p}$，全部有限项范数同时收敛。这是“函数及其导数独立取极限”后必须验证的相容性。$p=2$ 时范数由内积生成，结合完备性即得 Hilbert 性。
 \end{proof}
 
-\begin{exercise}[补充：不完备的自然函数空间]
+\Needspace{8\baselineskip}
+\begin{exercise}[补充：不完备的自然函数空间]\label{ex:y1-c00-incomplete}
 令 $c_{00}$ 为有限支集数列空间，取 $\ell^2$ 范数。构造一个不在 $c_{00}$ 中收敛的 Cauchy 序列，并确定其在 $\ell^2$ 中的极限。
 \end{exercise}
 \begin{solution}

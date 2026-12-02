@@ -226,21 +226,21 @@ Hamel 基只涉及有限线性组合，不涉及收敛。Banach 空间中的 Sch
 对后续的 Hahn--Banach 延拓，候选对象则是定义在不同子空间上的线性泛函，以“定义域扩大且取值相容”排序。链的并给出一致的线性泛函，极大性再配合单步延拓将定义域推到整个空间。因此使用 Zorn 引理时，应依次明确：候选对象形成集合，偏序及非空性成立，每条链有合法上界，极大对象具有目标性质。
 
 \subsection{补充习题与解答}
-\begin{exercise}[极大元可以不唯一]
+\begin{exercise}[极大元可以不唯一]\label{ex:y0-maximal-proper-subsets}
 设 $X$ 为至少有两个元素的集合，$P=\mathcal P(X)\setminus\{X\}$，以包含关系排序。求 $P$ 的全部极大元，并判断 $P$ 是否有最大元。
 \end{exercise}
 \begin{solution}
 极大元恰为 $X\setminus\{x\}$（$x\in X$）。这种集合再加入任何缺少的元素就变成 $X$，故极大。若 $A\in P$ 缺少两个不同元素 $x,y$，则 $A\cup\{x\}$ 仍是真子集，故 $A$ 不极大。若有最大元，它必须包含每个单元素子集，从而等于 $X$，与属于 $P$ 矛盾。
 \end{solution}
 
-\begin{exercise}[有界的数列并不足够]
+\begin{exercise}[有界的数列并不足够]\label{ex:y0-countable-chain}
 在 Zorn 引理中，能否将“每条链都有上界”改为“每个可数链都有上界”？提示：考虑全体可数序数 $\omega_1$ 在通常序数次序下的偏序，并在选择公理下讨论。
 \end{exercise}
 \begin{solution}
 不能。在选择公理下，可数个可数集合的并可数，所以任意可数子集 $C\subseteq\omega_1$ 的序数上确界 $\bigcup C$ 仍是可数序数，属于 $\omega_1$，并是其上界；空集的并为 $0$。但任意 $\alpha<\omega_1$ 的后继 $\alpha+1$ 仍在 $\omega_1$ 中，故没有极大元。这里可数并的结论使用了选择公理所蕴含的可数选择，不能在讨论 ZF 中的等价性时不加说明地借用。
 \end{solution}
 
-\begin{exercise}[已指定的局部选择可以延拓]
+\begin{exercise}[已指定的局部选择可以延拓]\label{ex:y0-extend-choice}
 假设 Zorn 引理。对非空集合族 $(A_i)_{i\in I}$，若已给定 $J_0\subseteq I$ 上的部分选择函数 $f_0$，证明它能延拓为整个 $I$ 上的选择函数。
 \end{exercise}
 \begin{solution}

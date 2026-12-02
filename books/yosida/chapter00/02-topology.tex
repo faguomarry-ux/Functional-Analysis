@@ -252,16 +252,22 @@ $x\in\overline A$ 当且仅当 $x$ 的每个开邻域都与 $A$ 相交。因此 
 在 $\ell^2$ 中，标准单位向量 $e_n$ 均在闭单位球内，但 $\|e_n-e_m\|_2=\sqrt2$（$n\ne m$），所以闭单位球不全有界，也不紧。这与 $\R^n$ 中“闭且有界等价于紧”形成区别；后者由有限网格覆盖给出全有界性，再结合完备性证明。
 \end{example}
 
-\begin{exercise}[紧空间上的连续函数空间]
+\begin{exercise}[紧空间上的连续函数空间]\label{ex:y0-continuous-complete}
 设 $K$ 紧 Hausdorff。证明 $C(K;\mathbb K)$ 在一致范数下完备。
 \end{exercise}
 \begin{solution}
 一致 Cauchy 数列 $(f_n)$ 在每点为标量 Cauchy 数列，令 $f(x)=\lim_nf_n(x)$。将 $\|f_n-f_m\|_\infty<\varepsilon$ 中的 $m$ 取极限，得 $|f_n(x)-f(x)|\le\varepsilon$ 对所有 $x$ 成立，故一致收敛。固定 $x$，先使 $\|f-f_n\|_\infty$ 小，再以 $f_n$ 的连续性控制邻域中的变化，由三角不等式知 $f$ 连续。连续函数在紧空间上的像紧，因而有界，故 $f\in C(K;\mathbb K)$。
 \end{solution}
 
-\begin{exercise}[复 Stone--Weierstrass 中的共轭条件]
+\begin{exercise}[复 Stone--Weierstrass 中的共轭条件]\label{ex:y0-conjugation}
 在单位圆 $\mathbb T$ 上，令 $\mathcal A$ 为仅含非负幂 $z^k$ 的多项式的限制。证明它含常数且分离点，却不能一致逼近 $\overline z$。
 \end{exercise}
 \begin{solution}
-函数 $z$ 本身分离点。对任意 $p\in\mathcal A$，有 $\int_0^{2\pi}p(e^{it})e^{it}\,\dd t=0$，因为每个指数的频率均为正整数。若 $p_n\to\overline z$ 一致，则左侧趋于 $\int_0^{2\pi}e^{-it}e^{it}\,\dd t=2\pi$，矛盾。因此共轭封闭条件不能直接删去。
+函数 $z$ 本身分离点。对任意 $p\in\mathcal A$，有 $\int_0^{2\pi}p(e^{it})e^{it}\,\dd t=0$，因为每个指数的频率均为正整数。因此
+\[
+ 1=\left|\frac1{2\pi}\int_0^{2\pi}
+       (e^{-it}-p(e^{it}))e^{it}\,\dd t\right|
+ \le\|\overline z-p\|_\infty.
+\]
+取 $p=0$ 达到等号，故 $\overline z$ 到 $\mathcal A$ 的一致距离恰为 $1$，尤其不能被一致逼近。该代数不含 $\overline z$，共轭封闭条件不能直接删去。
 \end{solution}

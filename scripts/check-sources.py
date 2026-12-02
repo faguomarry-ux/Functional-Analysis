@@ -35,6 +35,11 @@ def check():
 
     visit(ROOT / "main.tex")
     combined = "\n".join(texts.values())
+    for path in (ROOT / "books").rglob("*.tex"):
+        if path.resolve() not in texts:
+            errors.append(f"Book source excluded from main.tex: {path.relative_to(ROOT)}")
+    if re.search(r"\\includeonly\b", combined):
+        errors.append("The complete book must not use includeonly")
     labels = re.findall(r"\\label\{([^}]+)\}", combined)
     for label, count in Counter(labels).items():
         if count > 1:
@@ -50,6 +55,7 @@ def check():
         for key in group.split(","):
             if key.strip() not in bibliography:
                 errors.append(f"Undefined citation: {key.strip()}")
+    exercise_count = 0
     for path, source in texts.items():
         stack = []
         for match in re.finditer(r"\\(begin|end)\{([^}]+)\}", source):
@@ -61,10 +67,12 @@ def check():
                 break
         if stack:
             errors.append(f"Unclosed environments: {path.relative_to(ROOT)}: {stack}")
-        exercises = source.count(r"\begin{exercise}")
-        solutions = source.count(r"\begin{solution}")
-        if exercises != solutions:
-            errors.append(f"Exercise/solution mismatch: {path.relative_to(ROOT)}")
+        pairs = re.findall(r"\\begin\{(exercise|solution)\}", source)
+        exercise_count += pairs.count("exercise")
+        if pairs != ["exercise", "solution"] * pairs.count("exercise"):
+            errors.append(f"Exercise/solution order mismatch: {path.relative_to(ROOT)}")
+        if re.search(r"\\Yosida(?:Chapter|Section)Placeholder\b", source):
+            errors.append(f"Unwritten book content: {path.relative_to(ROOT)}")
     catalog = json.loads((ROOT / "books/yosida/catalog.json").read_text(encoding="utf-8-sig"))
     if [c["number"] for c in catalog] != list(range(15)):
         errors.append("Catalog must preserve chapters 0 through 14")
@@ -86,13 +94,17 @@ def check():
         actual = len(re.findall(r"\\section(?:\[[^\]]*\])?\{", body))
         if actual != expected:
             errors.append(f"Chapter {chapter['number']}: {actual}/{expected} numbered sections")
-        written += expected - body.count(r"\YosidaSectionPlaceholder")
+        section_ids = re.findall(r"\\label\{(sec:yosida-\d\d-\d\d)\}", body)
+        expected_ids = [f"sec:yosida-{chapter['number']:02}-{n:02}" for n in range(1, expected + 1)]
+        if section_ids != expected_ids:
+            errors.append(f"Chapter {chapter['number']}: catalog section order mismatch")
+        written += actual
     for message in sorted(set(errors)):
         print(f"ERROR: {message}", file=sys.stderr)
     if errors:
         return 1
     print(f"OK: {len(texts)} TeX inputs; labels and citations resolve; "
-          f"exercise/solution counts match; {written}/{total} numbered sections written.")
+          f"{exercise_count} exercises paired with answers; {written}/{total} numbered sections written.")
     return 0
 
 

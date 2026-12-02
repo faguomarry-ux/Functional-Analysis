@@ -30,10 +30,25 @@ Hilbert 空间可分，当且仅当它有至多可数的 Hilbert 基（有限维
  e_1(t)=\sqrt{\frac32}\,t,\quad
  e_2(t)=\sqrt{\frac58}\,(3t^2-1).
 \]
-这是归一化 Legendre 系。权 $e^{-t^2}$（全实轴）及 $e^{-t}$（正半轴）分别产生 Hermite 与 Laguerre 系；其完备性不能直接套用紧区间的一致逼近证明，本节不证明这两个无界区间的结论。原书一般正交多项式的历史称谓不应与特定权下的 Chebyshev 多项式混为一谈。
+这是归一化 Legendre 系。权 $e^{-t^2}$（全实轴）及 $e^{-t}$（正半轴）分别产生 Hermite 与 Laguerre 系，其完备性可由下述指数矩论证得到。原书一般正交多项式的历史称谓不应与特定权下的 Chebyshev 多项式混为一谈。
 \end{example}
 
-\begin{exercise}
+\begin{proposition}[Hermite 与 Laguerre 系的完备性]
+分别令 $w(t)=e^{-t^2}$ 于 $\R$ 或 $w(t)=e^{-t}$ 于 $(0,\infty)$。多项式在 $L^2(w\,dt)$ 中稠密，因此正交化后得到 Hilbert 基。
+\end{proposition}
+\begin{proof}
+设 $f$ 正交于所有单项式。令 $g=fw$，半轴情形将其延零到全实轴。取 $a=1/4$，由 Cauchy--Schwarz，
+\[
+ \int_{\R}|g(t)|e^{a|t|}\,dt
+ \le \|f\|_{L^2(w\,dt)}
+      \left(\int_{\{w>0\}} e^{2a|t|}w(t)\,dt\right)^{1/2}<\infty .
+\]
+所以 $F(z)=\int_{\R}e^{zt}g(t)\,dt$ 在 $|\operatorname{Re}z|<a$ 全纯。事实上，在任一闭子带 $|\operatorname{Re}z|\le b<a$ 上，$|t|^k e^{b|t|}\le C_{k,b}e^{a|t|}$，可在积分下逐次求导。
+正交性给出 $F^{(k)}(0)=0$ 对所有 $k\ge0$ 成立；全纯函数的恒等定理遂给出 $F(-i\xi)=0$ 对每个实数 $\xi$ 成立。
+由 $L^1(\R)$ 的 Fourier 变换唯一性（参见第 \ref{sec:yosida-06-01} 节的测试函数反演公式），$g=0$ 几乎处处。权函数在各自区间上严格为正，故正交补只有零向量。
+\end{proof}
+
+\begin{exercise}[二次多项式的最佳逼近]\label{ex:y3-legendre}
 在 $L^2(-1,1)$ 中正交化 $1,t,t^2$，验证上述三个常数，并求 $t^2$ 到一次多项式空间的最佳逼近。
 \end{exercise}
 \begin{solution}

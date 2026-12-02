@@ -120,3 +120,15 @@ $(\max\{m_1,m_2\},\max\{n_1,n_2\})$ 是两指标的共同上界。令 $x_{m,1}=m
 \begin{solution}
 因 $Su=-u$，平移不变性及线性性给出 $L(u)=L(-u)=-L(u)$，故 $L(u)=0$。这只是附加条件的必要推论；例中选择 $r=0$ 仅指定了一个序列上的值，并未约束所有序列的平移。因此这里没有证明平移不变的广义极限存在。
 \end{solution}
+
+\begin{proposition}[实有界数列上的平移不变极限]\label{prop:y4-banach-limit}
+在 $\ell^\infty(\mathbb N;\R)$ 上存在正线性泛函 $B$，其范数为一，延拓通常极限且满足 $B(Sx)=B(x)$。
+\end{proposition}
+\begin{proof}
+取前面构造的广义极限 $L$，令 $(Cx)_n=n^{-1}\sum_{j=1}^n x_j$，置 $B(x)=L(Cx)$。
+平均算子 $C$ 线性、正且保持常数，其范数为一，故 $B$ 正、$B(\mathbf1)=1$ 且 $\|B\|=1$。若数列收敛，则平均列趋于同一极限，故 $B$ 延拓通常极限。最后
+\[
+ (CSx-Cx)_n=(x_{n+1}-x_1)/n\longrightarrow0 .
+\]
+因 $L$ 在 $c_0$ 上为零，得到对所有有界数列同时成立的平移不变性。
+\end{proof}

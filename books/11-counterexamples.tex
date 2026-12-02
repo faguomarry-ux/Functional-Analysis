@@ -1,0 +1,197 @@
+\chapter{反例与假设边界}\label{app:counterexamples}
+本附录按失效的推理组织反例：先明确空间与拓扑，再计算结论怎样失败，最后返回正文核对缺少的条件。一个反例只否定它所针对的断言，不能据此把某个充分条件宣称为所有情形下的必要条件。
+
+\ChapterSource{本轮直接查阅汪林《泛函分析中的反例》\cite{wang-counterexamples} 的版权页、部分目录及印刷第 11、78--80、279、296--297 页，扫描 PDF 正文页序为印刷页码加 25。下表逐项区分已核对的书中例号、改写和本稿补充；证明均按本稿记号重新组织。本表收录十八项；其中若干项与正文中的证明和习题互相参照。}
+
+\section{反例速查与正文入口}\label{sec:counterexample-map}
+正文入口列为本讲义的节号或章号，末栏页码属于汪林原书。“本稿补充”表示本轮未将它对应为已核对的汪林原书条目。
+\begin{longtable}{p{0.11\linewidth}p{0.32\linewidth}p{0.23\linewidth}p{0.23\linewidth}}
+\toprule 例 & 失效的断言 & 正文入口 & 来源位置\\\midrule\endhead
+\ref{ce:ball} & 有界闭集必紧 & \ref{sec:yosida-10-01} 节 & 汪林 1.19、1.21，页 11\\
+\ref{ce:ubp} & 逐点有界必一致有界 & \ref{sec:yosida-02-01} 节 & 汪林 4.8，页 80，改写\\
+\ref{ce:inverse} & 连续线性双射必有连续逆 & \ref{sec:yosida-02-05} 节 & 本稿补充\\
+\ref{ce:weak} & 弱收敛必范数收敛 & \ref{sec:yosida-05-01} 节 & 汪林 4.4，页 78\\
+\ref{ce:coordinate} & 坐标收敛必弱收敛 & \ref{sec:yosida-05-01} 节 & 汪林 4.5，页 78--79，另取序列\\
+\ref{ce:weakstar} & 弱星收敛必弱收敛 & \ref{sec:yosida-04-09} 节 & 汪林 4.3，页 78\\
+\ref{ce:compact} & 紧算子的强极限必紧 & \ref{sec:yosida-10-02} 节 & 汪林 14.3，页 279\\
+\ref{ce:range} & 单射紧算子必有闭值域 & \ref{sec:yosida-07-05} 节 & 本稿补充\\
+\ref{ce:symmetric} & 闭对称算子必自伴 & \ref{sec:yosida-07-03} 节 & 汪林 15.3，页 296--297，符号改写\\
+\ref{ce:translation} & 等距半群必强连续 & \ref{sec:yosida-09-02} 节 & 本稿补充\\
+\ref{ce:ergodic} & 幂有界必平均收敛 & \ref{sec:yosida-08-03} 节 & 本稿补充\\
+\ref{ce:product} & 分布可连续地任意相乘 & 第 \ref{ch:operations} 章 & 本稿补充\\
+\ref{ce:left-shift} & 强算子收敛必依范数收敛 & \ref{sec:yosida-04-07} 节 & 汪林 4.6，页 79\\
+\ref{ce:right-shift} & 弱算子收敛必强收敛 & \ref{sec:yosida-04-07} 节 & 汪林 4.7，页 79--80\\
+\ref{ce:dual-zero} & 连续对偶总能分离点 & \ref{sec:yosida-01-04} 节 & 本稿补充\\
+\ref{ce:pettis} & 弱可测必强可测 & \ref{sec:yosida-05-04} 节 & 本稿补充\\
+\ref{ce:coercive} & 严格正的形式必可解 & \ref{sec:yosida-03-07} 节 & 本稿补充\\
+\ref{ce:convolution} & 任意两分布都有卷积 & \ref{ch:convolution} 章 & 本稿补充\\
+\bottomrule\end{longtable}
+
+\section{完备性与无限维紧性}
+\begin{example}[有界闭球不紧]\label{ce:ball}
+在 $\ell^2$ 中记 $e_j$ 为第 $j$ 个坐标单位向量。闭单位球 $B$ 有界且闭，但 $\|e_j-e_k\|_2=\sqrt2$（$j\ne k$），所以其中的序列 $(e_j)$ 无收敛子列，$B$ 不紧。
+\end{example}
+同一计算还说明 $\{e_j:j\ge1\}$ 不全有界：半径小于 $\sqrt2/2$ 的球至多包含一个 $e_j$，有限个这样的球无法覆盖它。正文第 \ref{sec:yosida-10-01} 节使用“全有界加完备”判紧；有限维的有界闭集判据不能直接搬到 $\ell^2$。
+
+\begin{example}[缺少完备性的一致有界原理]\label{ce:ubp}
+令 $X=(c_{00},\|\cdot\|_\infty)$，$T_jx=jx_j\in\mathbb C$。每个 $T_j$ 连续且 $\|T_j\|=j$，但每个固定 $x$ 只有有限个非零坐标，故 $\sup_j|T_jx|<\infty$。这不满足定理 \ref{thm:y2-banach-steinhaus} 的一致范数界结论。
+\end{example}
+这里缺少源空间的 Banach 条件。令 $x^{(N)}=\sum_{j=1}^Nj^{-1}e_j$；它在上确界范数下为 Cauchy 列，却只能收敛到不属于 $c_{00}$ 的 $(1/j)_{j\ge1}$。该空间的完备化是 $c_0$。若在 $c_0$ 上仍取 $T_jx=jx_j$，则 $x_j=j^{-1/2}$ 已使逐点有界性失败。汪林 4.8 使用 $c_{00}$ 的 $\ell^2$ 范数和向量值 $jx_je_j$；本例改为与正文一致的标量值版本。
+
+\begin{example}[连续双射的逆不连续]\label{ce:inverse}
+在同一向量空间 $C[0,1]$ 上分别取 $\|f\|_\infty$ 和 $\|f\|_1=\int_0^1|f(t)|\,\dd t$。恒等映射
+\[
+ I:(C[0,1],\|\cdot\|_\infty)\longrightarrow(C[0,1],\|\cdot\|_1)
+\]
+是连续线性双射。令 $f_n(t)=\max(1-nt,0)$，则 $\|f_n\|_1=1/(2n)\to0$，而 $\|f_n\|_\infty=1$；故 $I^{-1}$ 不连续。
+\end{example}
+目标空间不完备。连续函数可在 $L^1$ 中逼近 $\mathbf1_{[0,1/2]}$，得到 $\|\cdot\|_1$ 的 Cauchy 列；若极限为连续函数，它在两个开半区间上必须分别恒为 $1$、$0$，与中点连续性矛盾。因此第 \ref{sec:yosida-02-05} 节的 Banach 双射结论没有被推翻。
+
+\section{坐标、弱、弱星与范数收敛}
+\begin{example}[弱收敛与范数收敛分离]\label{ce:weak}
+在 $\ell^2$ 中，$e_j\rightharpoonup0$，但 $\|e_j\|_2=1$。
+\end{example}
+任一连续线性泛函可写为 $f_y(x)=\sum_kx_k\overline{y_k}$，其中 $y\in\ell^2$。于是 $f_y(e_j)=\overline{y_j}\to0$，这验证了全部连续线性探针，而非只有坐标探针。还可验证 $e_j$ 的任何子列都不范数收敛。这里弱紧性和范数紧性必须分别理解。
+
+\begin{example}[逐坐标趋零仍可能不弱收敛]\label{ce:coordinate}
+在 $\ell^2$ 中取 $x^{(j)}=je_j$。每个固定坐标最终为零，但取 $y=(1/k)_{k\ge1}\in\ell^2$，有 $f_y(x^{(j)})=1$。因而 $x^{(j)}$ 不弱收敛到零，也不可能弱收敛到别的向量，因为坐标探针已迫使极限的全部坐标为零。
+\end{example}
+在 $\ell^2$ 中，若另有 $\sup_j\|x^{(j)}\|_2<\infty$，则逐坐标趋零确实推出弱趋零：先将任意 $y\in\ell^2$ 截成有限支集，有限和由坐标收敛控制，尾部用统一范数界及 Cauchy--Schwarz 控制。此例缺少的正是该统一界。汪林 4.5 用前 $j$ 个坐标均为 $j^{-1/4}$ 的向量；这里改用单坐标序列，使失败的探针可以直接写出。
+
+\begin{example}[弱星收敛未必弱收敛]\label{ce:weakstar}
+把 $\ell^1$ 看作 $c_0$ 的连续线性对偶。对每个 $x\in c_0$，$e_j(x)=x_j\to0$，所以 $e_j\to0$ 于 $\sigma(\ell^1,c_0)$。然而 $\ell^1$ 上的连续泛函 $F(a)=\sum_ka_k$ 满足 $F(e_j)=1$，故它不在 $\sigma(\ell^1,\ell^\infty)$ 中弱收敛到零。
+\end{example}
+两种拓扑使用的探针集合不同；常数序列 $(1,1,\ldots)$ 属于 $\ell^\infty$ 而不属于 $c_0$。本例不需要先援引一般 Schur 定理。
+
+\section{算子极限、值域与定义域}
+\begin{example}[紧算子的强极限不紧]\label{ce:compact}
+令 $P_n:\ell^2\to\ell^2$ 为前 $n$ 个坐标的正交投影。每个 $P_n$ 有限秩，因而紧；但对每个 $x\in\ell^2$，
+\[
+ \|(I-P_n)x\|_2^2=\sum_{k>n}|x_k|^2\longrightarrow0.
+\]
+强极限是恒等算子 $I$，由例 \ref{ce:ball} 它不紧。而 $\|I-P_n\|=1$，因为 $e_{n+1}$ 给出下界，正交投影给出上界。
+\end{example}
+第 \ref{sec:yosida-10-02} 节中紧算子的闭性针对算子范数拓扑。$I-P_n$ 同时是强收敛到零、却不按算子范数收敛的例子；逐个向量收敛不能交换为在整个单位球上一致收敛。
+
+\begin{example}[单射紧算子的值域未必闭]\label{ce:range}
+在 $\ell^2$ 中令 $Dx=(x_k/k)_{k\ge1}$。有 $\|D-DP_n\|=1/(n+1)$，故 $D$ 是有限秩算子的范数极限，因而紧。它单射，值域包含 $c_{00}$，故稠密；但
+\[
+ y=(1/k)_{k\ge1}\in\ell^2,\qquad y\notin R(D),
+\]
+因为唯一可能的原像为常数序列 $(1,1,\ldots)\notin\ell^2$。同时 $P_ny=D(\sum_{k=1}^ne_k)\to y$，所以值域不闭。
+\end{example}
+逆映射 $D^{-1}:R(D)\to\ell^2$ 无界：$\|De_j\|_2=1/j$，但 $\|D^{-1}De_j\|_2=1$。紧算子 $D$ 与 Fredholm 理论中 $I-D$ 的闭值域结论是不同对象，不能互换。
+
+\begin{example}[闭对称不等于自伴]\label{ce:symmetric}
+在 $H=L^2(0,1)$ 中取 $Pf=-if'$，$D(P)=H_0^1(0,1)$。则 $P$ 稠密定义、闭且对称，但
+\[
+ P^*g=-ig',\qquad D(P^*)=H^1(0,1)\supsetneqq H_0^1(0,1).
+\]
+常数函数 $1$ 就属于 $D(P^*)\setminus D(P)$。
+\end{example}
+按例 \ref{exm:y7-boundary} 的一维 Sobolev 代表约定，分部积分的边界型为 $-i[f\overline g]_0^1$。$f$ 两端迹为零，故任何 $g\in H^1$ 都允许；反向以紧支集探针验证伴随条件，迫使 $g$ 的弱导数属于 $L^2$。图范数等价于 $H^1$ 范数，零迹子空间在其中闭，故 $P$ 闭。这里伴随的微分表达式相同，定义域却不同；若改用周期边界条件，伴随条件也随之改变。汪林原书取 $+i\,\dd/\dd t$，本稿统一为 $-i\,\dd/\dd t$。
+
+\section{半群与平均过程}
+\begin{example}[等距平移未必给出强连续半群]\label{ce:translation}
+在 $L^\infty(\mathbb R)$ 上令 $T_tf(x)=f(x+t)$，$t\ge0$。它满足 $T_{t+s}=T_tT_s$ 且 $\|T_t\|=1$。但对 $f=\mathbf1_{[0,\infty)}$ 及任意 $t>0$，$T_tf-f$ 在 $[-t,0)$ 上为 $1$，故
+\[
+ \|T_tf-f\|_\infty=1.
+\]
+所以 $T_t$ 在零时刻不强连续。
+\end{example}
+该差异发生在正测度区间上，使用本质上确界也不会消失。第 \ref{sec:yosida-09-02} 节中的 $L^p$ 平移结论要求 $p<\infty$；在 $BUC(\mathbb R)$ 中，一致连续性也能控制上确界范数的平移差。
+
+\begin{example}[幂有界不保证平均收敛]\label{ce:ergodic}
+在 $\ell^1$ 上取右移 $S(x_1,x_2,\ldots)=(0,x_1,x_2,\ldots)$，有 $\|S^k\|=1$。但
+\[
+ A_ne_1=\frac1n\sum_{k=0}^{n-1}S^ke_1
+       =\frac1n\sum_{j=1}^ne_j
+\]
+的每个坐标趋零，$\|A_ne_1\|_1=1$，所以它不在 $\ell^1$ 范数中收敛。
+\end{example}
+若范数极限存在，所有连续坐标泛函迫使它为零，与范数恒为一矛盾。这说明定理 \ref{thm:y8-mean-ergodic} 的自反空间结论不能只保留幂有界性。事实上 $F=\ker(I-S)=\{0\}$，而 $\sum_jx_j$ 在 $R(I-S)$ 及其闭包上为零，却在 $e_1$ 上为一，因此 $e_1\notin F+\overline{R(I-S)}$；这也与正文的精确收敛子空间判别一致。
+
+\section{分布的线性极限与非线性运算}
+\begin{example}[逼近 Dirac 分布不能定义其平方]\label{ce:product}
+取实值非负 $\rho\in C_c^\infty(\mathbb R)$，$\int\rho=1$，令 $\rho_\varepsilon(x)=\varepsilon^{-1}\rho(x/\varepsilon)$。则 $\rho_\varepsilon\to\delta_0$ 于分布意义，但 $\rho_\varepsilon^2$ 不存在分布极限。
+\end{example}
+换元给出
+\[
+ \langle\rho_\varepsilon,\varphi\rangle
+ =\int\rho(y)\varphi(\varepsilon y)\,\dd y\longrightarrow\varphi(0).
+\]
+取一个在零的邻域恒为一的测试函数 $\varphi$，当 $\varepsilon$ 足够小时，
+\[
+ \langle\rho_\varepsilon^2,\varphi\rangle
+ =\varepsilon^{-1}\int\rho(y)^2\,\dd y\longrightarrow+\infty.
+\]
+因此不能通过对任意光滑逼近取乘积极限来定义 $\delta_0^2$。更精确地，不存在一个处处定义的乘法，同时延拓光滑函数的通常乘法并对分布收敛的两个因子具有联合序列连续性。此计算没有否定光滑函数乘分布，也没有否定在额外条件下定义的分布乘积；这些是第 \ref{ch:operations} 章应逐项核对的运算边界。
+
+\section{算子拓扑与定理假设}
+\begin{example}[左移的幂]\label{ce:left-shift}
+在 $\ell^p$（$1\le p<\infty$）中令 $Lx=(x_2,x_3,\ldots)$。则 $\|L^nx\|_p^p=\sum_{k>n}|x_k|^p\to0$，但 $L^ne_{n+1}=e_1$，故 $\|L^n\|=1$。有限维定义域中，只需在一组基上验证收敛，坐标泛函有界便给出算子范数收敛。
+\end{example}
+
+\begin{example}[右移的幂]\label{ce:right-shift}
+在 $\ell^2$ 中令 $Sx=(0,x_1,x_2,\ldots)$。则
+$|(S^nx,y)|\le\|x\|_2(\sum_{k>n}|y_k|^2)^{1/2}\to0$，所以 $S^n$ 弱算子收敛到零。对每个非零 $x$ 却有 $\|S^nx\|_2=\|x\|_2$。在有限维值域上，坐标泛函的收敛就给出每个像向量的范数收敛。
+\end{example}
+
+\begin{example}[对偶不能分离点]\label{ce:dual-zero}
+在 $[0,1]$ 的 Lebesgue 测度上给 $L^0$ 赋依测度收敛拓扑。连续线性泛函在某个零邻域上有界，而支于足够短区间的函数的所有标量倍都落在该邻域内。因此泛函在每个这样的函数上为零。有限分片便得到 $(L^0)'=\{0\}$，尽管常数 $1$ 是非零元素。第 \ref{sec:yosida-01-04} 节给出度量估计；Hausdorff 且局部凸时 Hahn--Banach 分离定理恢复分离点性质。
+\end{example}
+
+\begin{example}[每个探针可测却无强可测性]\label{ce:pettis}
+取 $u(t)=e_t\in\ell^2([0,1])$。每个对偶探针对应的向量只有至多可数个非零坐标，所以 $t\mapsto (e_t,y)$ 在可数集外为零且 Lebesgue 可测。任意可分子空间中的向量共同支于一个可数坐标集（取稠密列的支集之并），故去掉任意零测集后，$u$ 的值仍不能落在可分子空间中。加入本质可分值条件即可应用第 \ref{sec:yosida-05-04} 节的 Pettis 定理。
+\end{example}
+
+\begin{example}[严格正形式的方程无解]\label{ce:coercive}
+令 $Ae_j=e_j/j$ 于 $\ell^2$，$B(v,u)=(v,Au)$。对每个非零 $v$ 都有 $B(v,v)>0$，但 $Au=(1/j)_{j\ge1}$ 强迫所有 $u_j=1$，因而无解。第 \ref{ex:y3-coercive} 题验证这个形式有界；补上与 $v$ 无关的下界 $\operatorname{Re} B(v,v)\ge c\|v\|^2$、$c>0$，即可应用 Lax--Milgram 定理。
+\end{example}
+
+\begin{example}[支集使卷积配对发散]\label{ce:convolution}
+对常数分布 $1$ 取非负测试函数 $\varphi$，$\int\varphi=1$。形式配对 $\iint\varphi(x+y)\,dx\,dy$ 发散，因为每个固定 $x$ 对应的内积分恒为一。加法映射在两支集的乘积 $\R^2$ 上也不适当，点 $0$ 的原像是整条直线。若其中一个分布紧支撑，或两个支集均在正半轴，加法在支集乘积上适当，可按第 \ref{ch:convolution} 章定义卷积。
+\end{example}
+
+\section{配套练习}
+\begin{exercise}[一致有界仍不够]\label{ex:ce-projections}
+证明 $I-P_n$ 强收敛于零且范数恒为一。解释这为什么不能作为一致有界原理的反例。
+\end{exercise}
+\begin{solution}
+尾和给出 $\|(I-P_n)x\|_2\to0$，而 $(I-P_n)e_{n+1}=e_{n+1}$ 给出算子范数一。一致有界原理只从逐点有界推出算子范数有统一上界；这里上界正好是一，并不要求这些范数趋零。
+\end{solution}
+
+\begin{exercise}[何时坐标探针足够]\label{ex:ce-coordinates}
+设 $x^{(j)}\in\ell^2$ 逐坐标趋于 $x\in\ell^2$ 且 $\sup_j\|x^{(j)}\|_2<\infty$，证明 $x^{(j)}\rightharpoonup x$。
+\end{exercise}
+\begin{solution}
+令 $z^{(j)}=x^{(j)}-x$，则 $\sup_j\|z^{(j)}\|_2\le M<\infty$。对 $y\in\ell^2$，有
+\[
+ |(z^{(j)},y)|\le\left|\sum_{k\le N}z_k^{(j)}\overline{y_k}\right|
+       +M\left(\sum_{k>N}|y_k|^2\right)^{1/2}.
+\]
+先令 $N$ 足够大控制尾项，再令 $j\to\infty$ 控制有限和。若 $M=0$，结论直接成立。
+\end{solution}
+
+\begin{exercise}[改变空间改变平均极限]\label{ex:ce-mean}
+把例 \ref{ce:ergodic} 的右移改放在 $\ell^2$ 中，证明 $A_nx\to0$ 对每个 $x\in\ell^2$ 成立，但 $\|A_n\|=1$。
+\end{exercise}
+\begin{solution}
+有 $\|A_ne_j\|_2=n^{-1/2}$，故对有限支集向量平均趋零。用 $\|A_n\|\le1$ 和有限支集向量的稠密性推广到全部 $\ell^2$。固定 $n$，取前 $N\ge n$ 个坐标均为 $N^{-1/2}$ 的单位向量 $v_N$，则 $A_nv_N$ 至少有 $N-n+1$ 个坐标仍为 $N^{-1/2}$，故
+\[
+ \|A_nv_N\|_2\ge\sqrt{(N-n+1)/N}\longrightarrow1.
+\]
+上界与下界合并给出 $\|A_n\|=1$。这里范数收敛是对每个向量而言，不能改成算子范数收敛。
+\end{solution}
+
+\begin{exercise}[消去线性极限仍留有平方障碍]\label{ex:ce-square}
+令 $h_\varepsilon=\rho_\varepsilon-\rho_{2\varepsilon}$，其中 $\rho$ 如例 \ref{ce:product}。证明 $h_\varepsilon\to0$ 于分布意义，但 $h_\varepsilon^2$ 不存在分布极限。
+\end{exercise}
+\begin{solution}
+两个近似恒等核都趋于 $\delta_0$，故其差趋零。令 $q(y)=\rho(y)-\tfrac12\rho(y/2)$，则 $h_\varepsilon(x)=\varepsilon^{-1}q(x/\varepsilon)$。$q$ 不恒为零；否则迭代恒等式会给出 $|\rho(y)|\le2^{-m}\|\rho\|_\infty$，迫使 $\rho=0$，与积分一矛盾。于是对零附近恒一的测试函数，充分小的 $\varepsilon$ 满足
+\[
+ \langle h_\varepsilon^2,\varphi\rangle
+ =\varepsilon^{-1}\int q(y)^2\,\dd y\longrightarrow+\infty.
+\]
+线性分布收敛不能控制这种平方运算。
+\end{solution}

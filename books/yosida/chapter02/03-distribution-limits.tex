@@ -30,9 +30,18 @@
 取 $\rho\in\Test(\R)$、$\rho\ge0$、$\int\rho=1$，令 $\rho_\varepsilon(x)=\varepsilon^{-1}\rho(x/\varepsilon)$，$H_\varepsilon(x)=\int_{-\infty}^x\rho_\varepsilon(t)\,dt$。由有界收敛，$H_\varepsilon\to H=\mathbf1_{(0,\infty)}$ 于分布意义；故 $H_\varepsilon'=\rho_\varepsilon\to H'=\delta_0$。求导后极限已不是普通局部可积函数。
 \end{example}
 
-\begin{exercise}
+\Needspace{10\baselineskip}
+\begin{exercise}[振荡函数与逐项求导]\label{ex:y2-oscillatory-derivatives}
 令 $u_n(x)=\sin(nx)$。证明 $u_n\to0$、$u_n'\to0$ 于分布意义，而 $u_n'$ 不逐点收敛到零。说明分布级数的逐项求导需要什么假设。
 \end{exercise}
 \begin{solution}
-分部积分得 $|\int\sin(nx)\varphi(x)\,dx|\le n^{-1}\|\varphi'\|_1\to0$。推论给出 $u_n'\to0$，但 $u_n'(0)=n$。若级数部分和 $S_N=\sum_{j=1}^NT_j$ 在每个测试函数上收敛到有限值，则定理保证极限为分布，并且 $\partial^\alpha S_N\to\partial^\alpha S$。无需级数以函数范数绝对收敛；也不能只凭各项可微便断言级数可逐项求导。
+对固定 $\varphi\in\Test(\R)$，紧支集消去分部积分的边界项，得到
+\[
+ |\langle u_n,\varphi\rangle|\le n^{-1}\|\varphi'\|_1,
+ \qquad
+ |\langle u_n',\varphi\rangle|
+ =\left|\int\sin(nx)\varphi'(x)\,dx\right|
+ \le n^{-1}\|\varphi''\|_1.
+\]
+所以两列都分布收敛于零，与逐项求导推论一致；但 $u_n'(0)=n$，不逐点趋零。若级数部分和 $S_N=\sum_{j=1}^NT_j$ 在每个测试函数上收敛到有限值，则定理保证极限为分布，并且 $\partial^\alpha S_N\to\partial^\alpha S$。无需级数以函数范数绝对收敛；也不能只凭各项可微便断言级数可逐项求导。
 \end{solution}

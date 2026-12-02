@@ -44,9 +44,10 @@
 定义 $\widetilde T(x+M)=Tx$。$M\subset\ker T$ 保证代表元无关；由 $\|Tx\|=\|T(x+m)\|\le\|T\|\|x+m\|$ 对 $m$ 取下确界，得到 $\|\widetilde T\|\le\|T\|$。反向来自 $T=\widetilde TQ$ 与 $\|Q\|\le1$。满射性保证唯一性。
 \end{proof}
 
-\begin{exercise}[补充：商空间的具体计算]
+\Needspace{8\baselineskip}
+\begin{exercise}[补充：商空间的具体计算]\label{ex:y1-evaluation-quotient}
 在 $C([0,1])$ 上取上确界范数，令 $M=\{f:f(0)=0\}$。证明 $C([0,1])/M$ 与标量域等距同构。
 \end{exercise}
 \begin{solution}
-评价映射 $f\mapsto f(0)$ 的核为 $M$，故诱导双射。所有代表的范数至少为 $|f(0)|$；而陪集中有常函数 $f(0)$，其范数恰为 $|f(0)|$，故商范数就是 $|f(0)|$。
+由 $|f(0)|\le\|f\|_\infty$ 知评价映射连续，故其核 $M$ 闭。常函数保证满射，因而诱导商空间到标量域的线性双射。陪集内所有代表的范数至少为 $|f(0)|$，而常函数 $f(0)$ 属于该陪集并达到此下界，所以诱导双射等距。
 \end{solution}

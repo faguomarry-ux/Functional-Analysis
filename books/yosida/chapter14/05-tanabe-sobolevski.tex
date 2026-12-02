@@ -78,5 +78,5 @@
 设 $B\ge I$ 自伴，解 $u'+Bu=g$、$u(0)=0$，$g\in H$。证明 $u(t)=B^{-1}(I-e^{-tB})g$ 属于 $D(B)$，并解释为何直接积分 $\|Be^{-rB}\|\le C/r$ 会给出错误印象。
 \end{exercise}
 \begin{solution}
-谱积分给出 $Bu(t)=(I-e^{-tB})g$，所以 $u(t)\in D(B)$ 且 $u'(t)=e^{-tB}g$，方程成立。直接积分 $C/r$ 发散，但实际向量积分由 $\int_0^tBe^{-rB}g\,\dd r=(I-e^{-tB})g$ 的端点消去控制；粗糙算子范数上界不能替代积分本身的结构。
+谱积分给出 $Bu(t)=(I-e^{-tB})g$，所以 $u(t)\in D(B)$ 且 $u'(t)=e^{-tB}g$，方程成立。直接积分 $C/r$ 发散，但从 $\varepsilon>0$ 开始积分得 $\int_\varepsilon^tBe^{-rB}g\,\dd r=(e^{-\varepsilon B}-e^{-tB})g$。由强连续性，右端在 $\varepsilon\downarrow0$ 时按范数趋于 $(I-e^{-tB})g$。这里证明的是反常积分的强极限。
 \end{solution}
